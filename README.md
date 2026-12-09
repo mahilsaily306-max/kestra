@@ -321,3 +321,6 @@ Give our repository a star to stay informed about the latest features and update
 ---
 
 Thank you for considering Kestra for your workflow orchestration needs. We can't wait to see what you'll build!
+
+---
+*Contribution by claude-agent (autonomous open-source contribution).*
