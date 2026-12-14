@@ -47,6 +47,18 @@ describe("logLevelQuery", () => {
             ).toEqual({value: "WARN,ERROR", direction: "in"})
         })
 
+        test("reads repeated IN query params as a comma-joined in direction", () => {
+            expect(
+                readRouteLevelFilter({"filters[level][IN]": ["WARN", "ERROR"]}),
+            ).toEqual({value: "WARN,ERROR", direction: "in"})
+        })
+
+        test("reads repeated NOT_IN query params as a comma-joined not_in direction", () => {
+            expect(
+                readRouteLevelFilter({"filters[level][NOT_IN]": ["TRACE", "DEBUG"]}),
+            ).toEqual({value: "TRACE,DEBUG", direction: "not_in"})
+        })
+
         test("prefers GREATER_THAN_OR_EQUAL_TO/LESS_THAN_OR_EQUAL_TO over IN/NOT_IN", () => {
             expect(
                 readRouteLevelFilter({

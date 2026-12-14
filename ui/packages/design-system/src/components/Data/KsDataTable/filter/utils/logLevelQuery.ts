@@ -45,7 +45,8 @@ const firstStringValue = (
         | undefined,
 ) => {
     if (Array.isArray(value)) {
-        return typeof value[0] === "string" ? value[0] : undefined
+        const strings = value.filter((v): v is string => typeof v === "string")
+        return strings.length > 0 ? strings.join(",") : undefined
     }
 
     return typeof value === "string" ? value : undefined
